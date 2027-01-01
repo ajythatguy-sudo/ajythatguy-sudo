@@ -1,45 +1,43 @@
-# Ash “AJ” Yaw
+![Ash “AJ” Yaw · Full-Stack Software Engineer](https://raw.githubusercontent.com/ajythatguy-sudo/ajythatguy-sudo/main/assets/profile.svg)
 
-I’m a software engineer and futures trader in the Los Angeles area. I build trading platforms, payment systems and the tools I use to test them.
+**Los Angeles area** · [Connect on LinkedIn](https://www.linkedin.com/in/ashyaw/) · [Try a live demo](#browser-demos)
 
-## WhiteCharts · Options simulator
+I’m a software engineer and futures trader. I build trading platforms, payment systems and video editing tools.
 
-[**Open WhiteCharts**](https://ajythatguy-sudo.github.io/whitecharts/) · [Source](https://github.com/ajythatguy-sudo/whitecharts) · [Execution engine](https://github.com/ajythatguy-sudo/whitecharts/blob/main/engine.js) · [Tests](https://github.com/ajythatguy-sudo/whitecharts/blob/main/engine.test.js)
+I led engineering on a futures evaluation platform, where I designed payout retries to prevent duplicate transfers. I also shipped a desktop trading app for Windows and macOS with React, TypeScript and Electron. To investigate position mismatches, I built a tool that replays broker events offline.
 
-What should happen to an order ticket when you switch symbols? Select an ask in the options chain, place a paper order, then change markets. The ticket resets for the new instrument while the original position stays in the account.
+## Featured projects
 
-I built this standalone demo with fictional prices and in-memory orders. Its tests cover stale quotes, partial closes and repeated close requests. No sign-in or market feed is needed.
+### [Open Options Platform](https://github.com/ajythatguy-sudo/open-options-platform)
 
-## Kiteframe · Futures trading desk
+`TypeScript` `Python` `SQLite`
 
-[![Kiteframe · Open the interactive futures simulator](https://raw.githubusercontent.com/ajythatguy-sudo/white-label-trading-desk/main/preview.svg)](https://ajythatguy-sudo.github.io/white-label-trading-desk/)
+I built a white-label options simulator that prices multi-leg trades and checks buying power before each fill. Each workspace has its own branding, risk limits and positions.
 
-[**Launch the desk**](https://ajythatguy-sudo.github.io/white-label-trading-desk/) · [Source](https://github.com/ajythatguy-sudo/white-label-trading-desk) · [Order engine](https://github.com/ajythatguy-sudo/white-label-trading-desk/blob/main/engine.mjs) · [Automated tests](https://github.com/ajythatguy-sudo/white-label-trading-desk/tree/main/tests)
+**What if the same order arrives twice?** The [concurrency test](https://github.com/ajythatguy-sudo/open-options-platform/blob/main/backend/test_desk.py#L65-L68) submits the same order 12 times across five workers. The ledger records one position.
 
-**What happens when the market gaps through a trader’s loss limit?** I built a simulator so you can replay that exact moment. It tracks open lots, reserves capacity for working orders and records each risk decision. Three fictional workspaces share one engine, each with its own branding, limits and trading state.
+[Run the simulator](https://github.com/ajythatguy-sudo/open-options-platform#launch) · [Order ledger](https://github.com/ajythatguy-sudo/open-options-platform/blob/main/backend/app/ledger.py#L43-L69) · [Margin calculator](https://github.com/ajythatguy-sudo/open-options-platform/blob/main/backend/app/services/margin/calculator.py)
 
-Try buying four more contracts on the opening screen, then step forward four minutes. Open the event log to see the exit price and the rule that locked the account. All prices and accounts are synthetic.
+### [AI Clip Engine](https://github.com/ajythatguy-sudo/ai-clip-engine)
 
-## Testing a reconnect
+`Python` `FFmpeg` `faster-whisper`
 
-**Which loss limit is active?**
+This pipeline finds highlights in long recordings and exports vertical clips with timed subtitles. It can transcribe audio locally or use an existing transcript.
 
-[Try the interactive demo](https://ajythatguy-sudo.github.io/risk-limit-reconnect/) · [Read the Playwright tests](https://github.com/ajythatguy-sudo/risk-limit-reconnect/blob/main/limits.spec.ts) · [View the repository](https://github.com/ajythatguy-sudo/risk-limit-reconnect)
+**What if the model invents a quote?** The engine checks each proposed opening against the transcript before cutting video. In the [validation test](https://github.com/ajythatguy-sudo/ai-clip-engine/blob/main/test_engine.py#L36-L41), it accepts two suggestions and rejects a third because the speaker never said the opening line.
 
-A trader saves a $1,000 limit while the strategy is still enforcing $650. Disconnect the app, change the position while it’s offline, then reconnect. Three TypeScript browser tests check what the trader sees and when it’s safe to apply the change. The demo uses synthetic data and runs without a trading account.
+[Run the offline demo](https://github.com/ajythatguy-sudo/ai-clip-engine#run-the-demo) · [Transcript validator](https://github.com/ajythatguy-sudo/ai-clip-engine/blob/main/scoring.py#L332-L400) · [Video renderer](https://github.com/ajythatguy-sudo/ai-clip-engine/blob/main/engine.py#L133-L149)
 
-If an order partially fills and the app restarts, canceling the rest should still leave a stop protecting the contracts that filled. That’s one of the recovery cases I’ve tested with a simulated broker.
+## Browser demos
 
-## Other engineering work
+Each demo runs with simulated data. No sign-in required.
 
-I shipped a Windows and macOS desktop app using React, TypeScript and Electron. I built an offline replay tool to compare broker events with open positions and trace discrepancies.
+| Open a demo | What to try | Code |
+| --- | --- | --- |
+| [Kiteframe](https://ajythatguy-sudo.github.io/white-label-trading-desk/) | Buy four more contracts, advance four minutes and check which risk rule locked the account. | [Order engine](https://github.com/ajythatguy-sudo/white-label-trading-desk/blob/main/engine.mjs) |
+| [WhiteCharts](https://ajythatguy-sudo.github.io/whitecharts/) | Place a paper order, then switch symbols. The ticket resets and the original position stays open. | [Order tests](https://github.com/ajythatguy-sudo/whitecharts/blob/main/engine.test.js) |
+| [Risk limits](https://ajythatguy-sudo.github.io/risk-limit-reconnect/) | Disconnect, change the position and reconnect. Compare the saved limit with the one the app enforces. | [Playwright tests](https://github.com/ajythatguy-sudo/risk-limit-reconnect/blob/main/limits.spec.ts) |
 
-I also led engineering on a futures evaluation platform, where I designed payout retries to prevent duplicate transfers.
+## Earlier work
 
-## Where I started
-
-[Baskin · UC Santa Cruz senior project, 2023](https://github.com/ajythatguy-sudo/fs-monterey)
-
-I wrote code and tests by hand across our team’s marketplace, from the Next.js interfaces and GraphQL services to the PostgreSQL data layer. The project is a snapshot of my work in college. The interactive demos above show how I approach testing today.
-
-[LinkedIn](https://www.linkedin.com/in/ashyaw/)
+[Baskin](https://github.com/ajythatguy-sudo/fs-monterey) was my team’s 2023 senior project at UC Santa Cruz. I worked on the marketplace’s Next.js interface, GraphQL services and PostgreSQL data layer.
